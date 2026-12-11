@@ -37,6 +37,7 @@ class SpaVueTest extends TestCase
             ->assertExactJson([
                 'user' => [
                     'name' => 'Alice Martin',
+                    'is_admin' => false,
                 ],
             ]);
     }
