@@ -19,9 +19,10 @@ body {
 /* En-tête et barre de navigation */
 header,
 .site-header {
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid #e5e7eb;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     margin-bottom: 2.25rem;
     position: sticky;
     top: 0;
@@ -31,7 +32,7 @@ header,
 .navbar {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 0.85rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -51,10 +52,10 @@ header,
 }
 
 .brand {
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: #111827;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1d1d1f;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -62,7 +63,7 @@ header,
 }
 
 .brand:hover {
-    color: #1d4ed8;
+    color: #0071e3;
 }
 
 .nav-links {
@@ -75,18 +76,19 @@ header,
 .nav-links a,
 .header-link {
     text-decoration: none;
-    color: #4b5563;
-    font-size: 0.9rem;
-    font-weight: 500;
-    padding: 0.4rem 0.75rem;
-    border-radius: 8px;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    color: rgba(29, 29, 31, 0.8);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-links a:hover,
 .header-link:hover {
-    color: #111827;
-    background-color: #f3f4f6;
+    color: #1d1d1f;
+    background-color: rgba(0, 0, 0, 0.045);
 }
 
 .user-badge {
@@ -109,22 +111,29 @@ header,
     justify-content: center;
     font-size: 0.85rem;
     font-weight: 500;
-    padding: 0.4rem 0.85rem;
+    padding: 0.42rem 0.95rem;
     border-radius: 9999px;
     border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     line-height: 1.2;
 }
 
+.header-btn:active {
+    transform: scale(0.97);
+}
+
 .header-btn-primary {
-    background-color: #111827;
+    background: linear-gradient(180deg, #0a84ff 0%, #0071e3 100%);
     color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .header-btn-primary:hover {
-    background-color: #1f2937;
+    background: linear-gradient(180deg, #1a8cff 0%, #0077ed 100%);
+    box-shadow: 0 3px 8px rgba(0, 113, 227, 0.3);
+    transform: translateY(-1px);
 }
 
 .header-btn-ghost {
@@ -296,54 +305,72 @@ textarea:focus {
 
 /* Boutons */
 .btn {
-    display: inline-block;
-    padding: 0.45rem 0.9rem;
-    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 9999px;
     border: 1px solid transparent;
     cursor: pointer;
-    background-color: #0d6efd;
+    background: linear-gradient(180deg, #0a84ff 0%, #0071e3 100%);
     color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 113, 227, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .btn:hover {
-    background-color: #0b5ed7;
+    background: linear-gradient(180deg, #1a8cff 0%, #0077ed 100%);
+    box-shadow: 0 4px 10px rgba(0, 113, 227, 0.28);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: scale(0.98);
 }
 
 .btn-secondary {
-    background-color: #6c757d;
-    color: #ffffff;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    border-color: #e5e5ea;
+    box-shadow: none;
 }
 
 .btn-secondary:hover {
-    background-color: #5c636a;
+    background: #e8e8ed;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
 .btn-danger {
-    background-color: #dc3545;
+    background: linear-gradient(180deg, #ff453a 0%, #ff3b30 100%);
     color: #ffffff;
+    box-shadow: 0 1px 2px rgba(255, 59, 48, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .btn-danger:hover {
-    background-color: #bb2d3b;
+    background: linear-gradient(180deg, #ff594f 0%, #e02e24 100%);
+    box-shadow: 0 4px 10px rgba(255, 59, 48, 0.28);
 }
 
 .btn-sm {
-    padding: 0.2rem 0.5rem;
+    padding: 0.3rem 0.7rem;
     font-size: 0.8rem;
 }
 
 .btn-outline {
-    background-color: transparent;
-    border-color: #6c757d;
-    color: #6c757d;
+    background: transparent;
+    border-color: #d1d1d6;
+    color: #1d1d1f;
+    box-shadow: none;
 }
 
 .btn-outline:hover {
-    background-color: #6c757d;
-    color: #fff;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    box-shadow: none;
 }
 
 /* Détails réservation */
