@@ -8,39 +8,46 @@
     @stack('scripts')
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <div class="navbar">
-            <a href="{{ route('home') }}" class="brand">ServiceCourt</a>
+            <div class="navbar-left">
+                <a href="{{ route('home') }}" class="brand">ServiceCourt</a>
 
-            <div class="nav-links">
-                <a href="{{ route('reservations.index') }}">{{ __('Réservations') }}</a>
-                <a href="{{ url('/app') }}">SPA Vue</a>
+                <nav class="nav-links">
+                    <a href="{{ route('reservations.index') }}">{{ __('Réservations') }}</a>
+                    <a href="{{ url('/app') }}">SPA Vue</a>
+                    @auth
+                        <a href="{{ route('account.show') }}">{{ __('Mon compte') }}</a>
+                        @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
+                            <a href="{{ route('admin.index') }}">{{ __('Administration') }}</a>
+                        @endif
+                    @endauth
+                </nav>
+            </div>
+
+            <div class="navbar-right">
                 @auth
-                    <span>{{ auth()->user()->name }}</span>
-                    <a href="{{ route('account.show') }}">{{ __('Mon compte') }}</a>
-                    @if (auth()->user()?->role === \App\Models\User::ROLE_MANAGER)
-                        <a href="{{ route('admin.index') }}">{{ __('Administration') }}</a>
-                    @endif
-                    <form method="post" action="{{ route('logout') }}" style="display: inline;">
+                    <span class="user-badge">{{ auth()->user()->name }}</span>
+                    <form method="post" action="{{ route('logout') }}" class="inline-form">
                         @csrf
-                        <button type="submit">{{ __('Se déconnecter') }}</button>
+                        <button type="submit" class="header-btn header-btn-ghost">{{ __('Se déconnecter') }}</button>
                     </form>
                 @endauth
                 @guest
-                    <a href="{{ route('login') }}">{{ __('Connexion') }}</a>
-                    <a href="{{ route('register') }}">{{ __('Inscription') }}</a>
+                    <a href="{{ route('login') }}" class="header-link">{{ __('Connexion') }}</a>
+                    <a href="{{ route('register') }}" class="header-btn header-btn-primary">{{ __('Inscription') }}</a>
                 @endguest
-            </div>
 
-            <form method="post" action="{{ route('locale.update') }}">
-                @csrf
-                <label for="locale">{{ __('Langue') }}</label>
-                <select id="locale" name="locale">
-                    <option value="fr" @selected(app()->getLocale() === 'fr')>Français</option>
-                    <option value="en" @selected(app()->getLocale() === 'en')>English</option>
-                </select>
-                <button type="submit">{{ __('Appliquer') }}</button>
-            </form>
+                <form method="post" action="{{ route('locale.update') }}" class="locale-form">
+                    @csrf
+                    <label for="locale" class="sr-only">{{ __('Langue') }}</label>
+                    <select id="locale" name="locale" class="locale-select">
+                        <option value="fr" @selected(app()->getLocale() === 'fr')>FR</option>
+                        <option value="en" @selected(app()->getLocale() === 'en')>EN</option>
+                    </select>
+                    <button type="submit" class="header-btn header-btn-subtle">{{ __('Appliquer') }}</button>
+                </form>
+            </div>
         </div>
     </header>
 

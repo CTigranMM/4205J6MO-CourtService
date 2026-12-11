@@ -3,18 +3,22 @@
 @section('title', 'Liste des réservations')
 
 @section('content')
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2>{{ __('Réservations') }}</h2>
-        @auth
-            <a href="{{ route('reservations.create') }}" class="btn">{{ __('+ Nouvelle réservation') }}</a>
-        @endauth
-    </div>
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 2rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid #f3f4f6;">
+            <div>
+                <h2 style="margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: #111827;">{{ __('Réservations') }}</h2>
+            </div>
+            @auth
+                <a href="{{ route('reservations.create') }}" class="btn" style="border-radius: 9999px; padding: 0.5rem 1.1rem; font-weight: 500;">{{ __('+ Nouvelle réservation') }}</a>
+            @endauth
+        </div>
 
-    <div class="search-box">
-        <label for="search" class="search-label">{{ __('Rechercher une réservation') }}</label>
+    <div class="search-box" style="border: none; padding: 0; margin-bottom: 1.5rem; background: transparent; box-shadow: none;">
+        <label for="search" class="search-label" style="display: block; margin-bottom: 0.5rem;">{{ __('Rechercher une réservation') }}</label>
         <input id="search" 
                type="search" 
                class="search-input"
+               style="border-radius: 9999px; padding: 0.65rem 1.1rem;"
                placeholder="{{ __('Court, joueur, surface') }}" 
                autocomplete="off" 
                data-search-url="{{ route('recherche.reservations') }}" 
@@ -78,8 +82,9 @@
         </tbody>
     </table>
 
-    <div class="pagination-container">
-        {{ $reservations->links() }}
+        <div class="pagination-container">
+            {{ $reservations->links() }}
+        </div>
     </div>
 @endsection
 
