@@ -111,3 +111,51 @@ Résultat des tests :
 
   Tests:    10 passed (28 assertions)
 ```
+
+---
+
+## Démarrage, compilation, tests, API et déploiement (Chapitre 13)
+
+### Commandes principales
+- **Démarrer l'environnement Docker** : `docker compose up -d`
+- **Reconstruire la base locale** : `docker compose exec app php artisan migrate:fresh --seed`
+- **Compiler le frontend Vue** : `npm ci && npm run build`
+- **Exécuter les tests** : `php artisan test` (ou `docker compose exec -e APP_ENV=testing app php artisan test`)
+
+### API HTTP/JSON (Sanctum)
+- `POST /api/login` — Connexion et obtention du jeton Bearer
+- `GET /api/me` — Profil de l'utilisateur connecté (`auth:sanctum`)
+- `GET /api/terrains` — Liste des terrains (`PATCH /api/terrains/{terrain}/maintenance` pour les gestionnaires/admins)
+- `GET /api/reservations` & `GET /api/reservations/{reservation}` — Liste paginée et détail
+- `POST /api/reservations`, `PUT /api/reservations/{reservation}`, `DELETE /api/reservations/{reservation}` — CRUD protégé par `auth:sanctum` et `ReservationPolicy`
+
+### Adresse publique et environnement de production
+- **Adresse publique HTTPS** : `https://<votre-service>.onrender.com` (et `/app` pour la SPA Vue)
+- **Variables d'environnement requises** : `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `LOG_LEVEL=error`, `APP_KEY`, `APP_URL`, `SANCTUM_STATEFUL_DOMAINS`, `DB_*` (base persistante), et `FILESYSTEM_DISK=s3` / `AWS_*` pour le stockage persistant.
+
+---
+
+## Workflow GitHub Actions (CI/CD)
+
+Le workflow [ci.yml](.github/workflows/ci.yml) exécute à chaque `push` et `pull_request` :
+1. **Compilation du frontend Vue** (`node:26-alpine` : `npm ci && npm run build`).
+2. **Construction de l'image Docker** (`Dockerfile`).
+3. **Exécution des suites de tests Laravel** (`Unit` et `Feature` avec SQLite en mémoire).
+4. **Déploiement continu sur Render** sur `main` via `RENDER_DEPLOY_HOOK_URL` uniquement lorsque les tests réussissent.
+
+---
+
+## Traçabilité de l'usage d'agents IA
+
+### Génération des récits utilisateurs
+- **Agent** : Antigravity
+- **Prompt** : `Voici le document qui contient le concept de mon projet [DOCUMENT] fait des users stories pour les fonctionnaliters`
+- **Commit** : `8f74271`
+- **Vérifications effectuées** : Relecture des récits dans le `README.md`, vérification des routes et des parcours dans l'application.
+
+### Génération des tests automatisés
+- **Agent** : Antigravity
+- **Prompt** : `on voyant le README et le concept de l'aplication creer les tests les plus pertinantes pour le projet`
+- **Test / Critère visé** : `Tests\Feature\Api\ReservationApiTest` (connexion Sanctum, CRUD complet, pagination, refus `401` sans jeton et `403` via `ReservationPolicy`)
+- **Commit** : `87b2162`
+- **Vérifications effectuées** : Exécution locale de `php artisan test` et validation complète des suites `Unit` et `Feature` dans GitHub Actions.
