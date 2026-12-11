@@ -4,6 +4,8 @@
 auth.json
 vendor
 node_modules
+public/build
+public/hot
 database/*.sqlite*
 storage/logs/*
 storage/framework/cache/*
