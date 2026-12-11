@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.spa-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.spa-nav-links {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.spa-nav a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.spa-nav a:hover {
+    text-decoration: underline;
+}
+
+.spa-main {
+    max-width: 56rem;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.spa-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.spa-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+}
+
+.spa-card a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.spa-card a:hover {
+    text-decoration: underline;
+}
+
+.spa-meta {
+    margin-top: 0.35rem;
+    color: #475569;
+    font-size: 0.925rem;
+}
+
+.spa-error {
+    color: #b91c1c;
+    font-weight: 500;
+}

@@ -7,8 +7,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
+Route::get('/me', function (Request $request) {
+    $user = $request->user();
+
+    return response()->json([
+        'user' => [
+            'name' => $user->name,
+        ],
+    ]);
 })->middleware('auth:sanctum');
 
 Route::middleware('throttle:api')->group(function () {
