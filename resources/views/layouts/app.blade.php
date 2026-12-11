@@ -14,7 +14,9 @@
                 <a href="{{ route('home') }}" class="brand">ServiceCourt</a>
 
                 <nav class="nav-links">
-                    <a href="{{ route('reservations.index') }}">{{ __('Réservations') }}</a>
+                    @unless (request()->routeIs('home', 'reservations.index'))
+                        <a href="{{ route('reservations.index') }}">{{ __('Réservations') }}</a>
+                    @endunless
                     <a href="{{ url('/app') }}">SPA Vue</a>
                     @auth
                         <a href="{{ route('account.show') }}">{{ __('Mon compte') }}</a>

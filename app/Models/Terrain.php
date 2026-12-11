@@ -15,7 +15,15 @@ class Terrain extends Model
         'nom_terrain',
         'surface',
         'emplacement',
+        'en_maintenance',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'en_maintenance' => 'boolean',
+        ];
+    }
 
     public function reservations(): HasMany
     {
