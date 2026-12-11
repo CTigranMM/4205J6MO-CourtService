@@ -50,3 +50,7 @@ Route::delete('/reservations/{reservation}/document', [ReservationController::cl
 
 Route::resource('reservations', ReservationController::class)
     ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'auth');
+
+Route::view('/app/{path?}', 'spa')
+    ->where('path', '.*')
+    ->name('spa');

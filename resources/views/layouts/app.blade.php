@@ -14,6 +14,7 @@
 
             <div class="nav-links">
                 <a href="{{ route('reservations.index') }}">{{ __('Réservations') }}</a>
+                <a href="{{ url('/app') }}">SPA Vue</a>
                 @auth
                     <span>{{ auth()->user()->name }}</span>
                     <a href="{{ route('account.show') }}">{{ __('Mon compte') }}</a>
