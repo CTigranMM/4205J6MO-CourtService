@@ -5,7 +5,20 @@
 @section('content')
     <div class="content-box">
         <h1>{{ __('Mon compte : :name', ['name' => $user->name]) }}</h1>
-        <p><strong>{{ __('Courriel') }} :</strong> {{ $user->email }}</p>
+        <p style="margin-bottom: 1rem;"><strong>{{ __('Courriel') }} :</strong> {{ $user->email }}</p>
+
+        <form method="post" action="{{ route('account.email.update') }}" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;">
+            @csrf
+            @method('PUT')
+            <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 240px;">
+                <label for="email">{{ __('Modifier mon courriel') }}</label>
+                <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required>
+                @error('email')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
+            <button type="submit" class="btn">{{ __('Mettre à jour') }}</button>
+        </form>
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">

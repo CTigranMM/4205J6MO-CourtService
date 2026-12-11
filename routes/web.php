@@ -32,6 +32,7 @@ Route::post('/connexion', [AuthController::class, 'login'])->middleware(['guest'
 Route::post('/deconnexion', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::get('/compte', [CompteController::class, 'show'])->middleware('auth')->name('account.show');
+Route::put('/compte/email', [CompteController::class, 'updateEmail'])->middleware('auth')->name('account.email.update');
 
 Route::middleware(['auth', EnsureManager::class])->group(function () {
     Route::get('/administration', function () {

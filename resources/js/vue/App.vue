@@ -6,6 +6,7 @@ import SessionStatus from './components/SessionStatus.vue';
     <nav class="spa-nav">
         <div class="spa-nav-links">
             <a href="/">ServiceCourt (Blade)</a>
+            <RouterLink :to="{ name: 'terrains' }">Terrains</RouterLink>
             <RouterLink :to="{ name: 'reservations' }">Réservations</RouterLink>
         </div>
         <SessionStatus />
